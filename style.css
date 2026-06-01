@@ -208,13 +208,13 @@ body {
   animation: geo-ccw 2.8s linear infinite;
 }
 
-/* 中心：モーフィング形状 */
+/* 中心：6点固定 polygon モーフィング（CSS が頂点間を補間して滑らか） */
 .geo-l3 {
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
   background: linear-gradient(135deg, var(--accent), var(--accent2));
-  animation: geo-morph 4s ease-in-out infinite;
+  animation: geo-morph 7s ease-in-out infinite, geo-cw 14s linear infinite;
 }
 
 @keyframes geo-cw {
@@ -227,26 +227,20 @@ body {
 }
 
 @keyframes geo-morph {
-  0%   {
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    transform: rotate(0deg);
-  }
-  25%  {
-    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    transform: rotate(90deg);
-  }
-  50%  {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    transform: rotate(180deg);
-  }
-  75%  {
-    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-    transform: rotate(270deg);
-  }
-  100% {
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    transform: rotate(360deg);
-  }
+  /*  フラット六角形  */
+  0%   { clip-path: polygon(20% 0%,  80% 0%,  100% 50%, 80% 100%, 20% 100%, 0%  50%); }
+  /*  縦長六角形      */
+  16%  { clip-path: polygon(50% 0%,  100% 25%, 100% 75%, 50% 100%, 0%  75%,  0%  25%); }
+  /*  シャープ菱形    */
+  32%  { clip-path: polygon(50% 0%,  85% 30%, 100% 65%, 50% 100%, 0%  65%,  15% 30%); }
+  /*  三角形 (6pt)    */
+  48%  { clip-path: polygon(50% 0%,  82% 52%, 100% 100%, 50% 100%, 0% 100%, 18% 52%); }
+  /*  矢印型          */
+  64%  { clip-path: polygon(50% 0%,  100% 42%, 72% 100%, 50% 78%,  28% 100%, 0%  42%); }
+  /*  幅広六角形      */
+  80%  { clip-path: polygon(15% 18%, 85% 18%, 100% 50%, 85% 82%,  15% 82%,  0%  50%); }
+  /*  フラット六角形に戻る */
+  100% { clip-path: polygon(20% 0%,  80% 0%,  100% 50%, 80% 100%, 20% 100%, 0%  50%); }
 }
 
 .loading-text {
