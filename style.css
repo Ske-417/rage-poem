@@ -173,21 +173,80 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
   padding: 64px 0;
 }
 
-.loading-orb {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  animation: pulse 1.6s ease-in-out infinite;
+/* --- Geometric loading animation --- */
+.loading-geo {
+  width: 80px;
+  height: 80px;
+  position: relative;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50%       { transform: scale(1.18); opacity: 0.6; }
+.geo-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+/* 外枠：正方形 時計回り */
+.geo-l1 {
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  border: 1.5px solid rgba(192,132,252,0.35);
+  animation: geo-cw 4s linear infinite;
+}
+
+/* 中枠：菱形 反時計回り */
+.geo-l2 {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border: 1.5px solid rgba(232,121,249,0.6);
+  animation: geo-ccw 2.8s linear infinite;
+}
+
+/* 中心：モーフィング形状 */
+.geo-l3 {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  animation: geo-morph 4s ease-in-out infinite;
+}
+
+@keyframes geo-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes geo-ccw {
+  0%   { transform: rotate(45deg); }
+  100% { transform: rotate(-315deg); }
+}
+
+@keyframes geo-morph {
+  0%   {
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    transform: rotate(0deg);
+  }
+  25%  {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    transform: rotate(90deg);
+  }
+  50%  {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: rotate(180deg);
+  }
+  75%  {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    transform: rotate(270deg);
+  }
+  100% {
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    transform: rotate(360deg);
+  }
 }
 
 .loading-text {
