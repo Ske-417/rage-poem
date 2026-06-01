@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+  </defs>
+  <!-- 背景 -->
+  <rect width="32" height="32" fill="#0a0a0f"/>
+  <!-- 外枠（正方形、回転45°） -->
+  <rect x="5" y="5" width="22" height="22" fill="none" stroke="#c084fc" stroke-width="1" opacity="0.4" transform="rotate(15 16 16)"/>
+  <!-- 中心の六角形 -->
+  <polygon
+    points="16,4 26,9.5 26,22.5 16,28 6,22.5 6,9.5"
+    fill="url(#g)"
+    opacity="0.9"
+  />
+</svg>
