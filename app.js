@@ -302,6 +302,77 @@ shareBtn.addEventListener('click', async () => {
   });
 });
 
+// ===== Geometric polygon morph animation =====
+(function startGeoMorph() {
+  const el = document.getElementById('geoCore');
+  if (!el) return;
+
+  const SEQUENCE  = [3, 4, 5, 6, 7, 8];   // 正三角形 → 正四角形 → …
+  const MORPH_MS  = 1400;                   // 変形時間
+  const HOLD_MS   = 700;                    // 各形状を保持する時間
+  const RADIUS    = 40;                     // 半径 (%)
+
+  const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+  const lcm = (a, b) => (a * b) / gcd(a, b);
+  const easeInOut = t => t < 0.5 ? 2*t*t : -1 + (4 - 2*t)*t;
+
+  // 正 n 角形の頂点を % 座標で返す（上を頂点に）
+  function regularPoly(n) {
+    const pts = [];
+    const start = -Math.PI / 2;
+    for (let i = 0; i < n; i++) {
+      const a = start + (2 * Math.PI * i) / n;
+      pts.push([50 + RADIUS * Math.cos(a), 50 + RADIUS * Math.sin(a)]);
+    }
+    return pts;
+  }
+
+  // 辺に沿って N 点を均等配置（LCM でそろえるために使用）
+  function resample(poly, N) {
+    const n = poly.length;
+    return Array.from({ length: N }, (_, i) => {
+      const t   = (i / N) * n;
+      const idx = Math.floor(t) % n;
+      const f   = t - Math.floor(t);
+      const p1  = poly[idx];
+      const p2  = poly[(idx + 1) % n];
+      return [p1[0] + (p2[0] - p1[0]) * f, p1[1] + (p2[1] - p1[1]) * f];
+    });
+  }
+
+  function toClipPath(pts) {
+    return 'polygon(' + pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',') + ')';
+  }
+
+  let idx        = 0;
+  let phase      = 'hold';   // 'hold' | 'morph'
+  let phaseStart = performance.now();
+
+  function tick(now) {
+    const elapsed = now - phaseStart;
+    const curN = SEQUENCE[idx];
+    const nxtN = SEQUENCE[(idx + 1) % SEQUENCE.length];
+    const N    = lcm(curN, nxtN);
+    const cur  = resample(regularPoly(curN), N);
+    const nxt  = resample(regularPoly(nxtN), N);
+
+    let pts;
+    if (phase === 'hold') {
+      pts = cur;
+      if (elapsed >= HOLD_MS) { phase = 'morph'; phaseStart = now; }
+    } else {
+      const t = easeInOut(Math.min(elapsed / MORPH_MS, 1));
+      pts = cur.map(([x, y], i) => [x + (nxt[i][0] - x) * t, y + (nxt[i][1] - y) * t]);
+      if (elapsed >= MORPH_MS) { idx = (idx + 1) % SEQUENCE.length; phase = 'hold'; phaseStart = now; }
+    }
+
+    el.style.clipPath = toClipPath(pts);
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+
 // ===== Init =====
 const params = new URLSearchParams(window.location.search);
 const sharedPoem = params.get('poem');
