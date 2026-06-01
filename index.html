@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGE POEM — 怒りを詩に</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="logo">RAGE<span>POEM</span></h1>
+    <p class="tagline">怒りも悲しみも、詩になる。</p>
+    <button class="settings-btn" id="settingsBtn" title="API キー設定">⚙</button>
+  </header>
+
+  <main class="main">
+
+    <!-- 入力セクション -->
+    <section class="input-section hidden" id="inputSection">
+      <label class="input-label" for="rageInput">
+        今日の愚痴、悪口、イライラ — なんでも吐き出して。
+      </label>
+      <textarea
+        id="rageInput"
+        class="rage-textarea"
+        placeholder="例：上司がまじでうざい。なんで自分の仕事を部下に押しつけるんだ。感謝の一言もない。もう限界。"
+        maxlength="500"
+        rows="6"
+      ></textarea>
+      <div class="input-footer">
+        <span class="char-count"><span id="charCount">0</span> / 500</span>
+        <button class="convert-btn" id="convertBtn">詩に変換する →</button>
+      </div>
+    </section>
+
+    <!-- 生成中 -->
+    <section class="loading-section hidden" id="loadingSection">
+      <div class="loading-orb"></div>
+      <p class="loading-text">あなたの感情を詩に変えています…</p>
+    </section>
+
+    <!-- 結果セクション -->
+    <section class="result-section hidden" id="resultSection">
+      <div class="poem-card">
+          <pre class="poem-text" id="poemText"></pre>
+      </div>
+      <div class="result-actions">
+        <button class="action-btn copy-btn" id="copyBtn">コピー</button>
+        <button class="action-btn share-btn" id="shareBtn">シェア</button>
+        <button class="action-btn retry-btn" id="retryBtn">もう一度書く</button>
+      </div>
+      <p class="share-hint hidden" id="shareHint">URLをコピーしました！</p>
+    </section>
+
+    <!-- エラーセクション -->
+    <section class="error-section hidden" id="errorSection">
+      <pre class="error-text" id="errorText">エラーが発生しました。</pre>
+      <button class="action-btn retry-btn" id="errorRetryBtn">もう一度試す</button>
+    </section>
+
+  </main>
+
+  <!-- API キー設定モーダル -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal">
+      <h2 class="modal-title">OpenRouter API キーを設定</h2>
+      <p class="modal-desc">クレジットカード不要・完全無料で使えます。キーはブラウザにのみ保存されます。</p>
+
+      <div class="setup-steps">
+        <div class="setup-step">
+          <span class="step-num">1</span>
+          <span><a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a> を開いてメールアドレスで登録</span>
+        </div>
+        <div class="setup-step">
+          <span class="step-num">2</span>
+          <span>右上のアイコン → <strong>Keys</strong> → <strong>Create Key</strong></span>
+        </div>
+        <div class="setup-step">
+          <span class="step-num">3</span>
+          <span>生成されたキーをコピーして下に貼り付け</span>
+        </div>
+      </div>
+
+      <input
+        type="password"
+        id="apiKeyInput"
+        class="api-key-input"
+        placeholder="sk-or-v1-..."
+        autocomplete="off"
+      />
+      <p class="key-error hidden" id="keyError">キーを入力してください。</p>
+
+      <button class="convert-btn modal-save-btn" id="saveKeyBtn">保存して始める</button>
+
+      <p class="modal-note">
+        無料モデルを自動で選択します。クレジットカード不要です。
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Powered by <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> — キーはブラウザにのみ保存されます</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
